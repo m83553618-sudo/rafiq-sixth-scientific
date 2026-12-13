@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رفيق السادس العلمي</title>
+<style>
+:root{--p:#6d28d9;--p2:#8b5cf6;--bg:#f7f4ff;--ink:#24143e;--muted:#766a8c;--card:#fff;--line:#e9e1f7}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#4c1d95,#7c3aed,#a78bfa);color:#fff;padding:24px 18px 28px;border-radius:0 0 28px 28px}
+.wrap{max-width:1000px;margin:auto;padding:0 14px}header .top{display:flex;align-items:center;justify-content:space-between;gap:12px}h1{font-size:25px;margin:0}header p{margin:8px 0 0;opacity:.9}.pill{border:1px solid #ffffff55;background:#ffffff20;border-radius:30px;padding:8px 12px;font-size:13px}
+nav{display:flex;gap:8px;overflow:auto;margin:16px 0;padding-bottom:4px}nav button{white-space:nowrap;border:1px solid var(--line);background:white;color:var(--ink);border-radius:14px;padding:10px 14px;font-weight:700;cursor:pointer}nav button.active{background:var(--p);color:white;border-color:var(--p)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:17px;box-shadow:0 5px 18px #4c1d9510}.card h2,.card h3{margin:0 0 10px}.muted{color:var(--muted);font-size:14px}.big{font-size:28px;font-weight:800;color:var(--p)}.subject{display:flex;align-items:center;gap:10px}.emoji{font-size:27px;background:#f1eaff;border-radius:13px;padding:8px}
+section{display:none;margin:16px 0 30px}section.show{display:block}.hero-card{margin-top:16px}.button{background:var(--p);color:white;border:0;border-radius:12px;padding:11px 15px;font-weight:700;cursor:pointer}.button.secondary{background:#f1eaff;color:var(--p)}input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:12px;padding:11px;width:100%;background:#fff;color:var(--ink)}label{display:block;font-size:13px;color:var(--muted);margin:8px 0 5px}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.chatbox{height:340px;overflow:auto;background:#faf8ff;border:1px solid var(--line);border-radius:16px;padding:12px;margin:12px 0}.msg{padding:11px 13px;border-radius:15px;margin:8px 0;max-width:95%;white-space:pre-wrap;line-height:1.65}.msg.user{background:#ede4ff;margin-right:auto}.msg.ai{background:white;border:1px solid var(--line);margin-left:auto}.msg.system{color:var(--muted);font-size:13px;text-align:center}.small{font-size:12px}.list{display:grid;gap:8px}.list-item{padding:12px;border:1px solid var(--line);border-radius:13px;display:flex;justify-content:space-between;gap:8px}.footer{text-align:center;color:var(--muted);padding:20px;font-size:12px}
+@media(min-width:720px){.maincols{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="top"><div><h1>📚 رفيق السادس العلمي</h1><p>رفيقك لتنظيم الدراسة والاستعداد للوزاريات</p></div><span class="pill">نسخة تجريبية</span></div></div></header>
+<div class="wrap">
+<nav id="nav"><button class="active" data-tab="home">الرئيسية</button><button data-tab="ai">المساعد الذكي</button><button data-tab="schedule">جدولي</button><button data-tab="backlog">المتراكم</button><button data-tab="exam">اختبر نفسك</button><button data-tab="ministerial">الوزاريات</button></nav>
+<section id="home" class="show">
+<div class="grid">
+<div class="card"><div class="muted">إنجاز مهام اليوم</div><div class="big" id="progress">0%</div><div class="muted">علّم المهام المكتملة من قسم جدولي</div></div>
+<div class="card"><div class="muted">مواد السادس العلمي</div><div class="big">6 مواد</div><div class="muted">رياضيات، فيزياء، كيمياء، أحياء، عربي، إنكليزي</div></div>
+<div class="card"><div class="muted">مساعد الدراسة</div><div class="big">AI</div><div class="muted">اسأل عن شرح، تلخيص، أو حل خطوة بخطوة</div><button class="button" onclick="tab('ai')">ابدأ المحادثة</button></div>
+</div>
+<div class="card hero-card"><h2>🌟 أهلاً بيك</h2><p>خلي دراستك منظمة: أضف مهامك اليومية، تابع المتراكم، واستخدم المساعد الذكي للمراجعة. البيانات البسيطة تُحفظ محلياً على هذا الجهاز.</p></div>
+<div class="card hero-card"><h3>📌 تذكير</h3><p class="muted">المساعد الذكي أداة مساعدة؛ راجع الحلول مع الكتاب والمدرس، خصوصاً في الأسئلة الوزارية.</p></div>
+</section>
+<section id="ai">
+<div class="card"><h2>🤖 المساعد الذكي</h2><p class="muted">اكتب سؤالك الدراسي. لا تدخل معلومات شخصية أو كلمات مرور.</p>
+<div class="row"><div><label>المادة</label><select id="subject"><option>عام</option><option>الرياضيات</option><option>الفيزياء</option><option>الكيمياء</option><option>الأحياء</option><option>اللغة العربية</option><option>اللغة الإنكليزية</option></select></div><div><label>نوع المساعدة</label><select id="style"><option>شرح مبسط</option><option>حل خطوة بخطوة</option><option>تلخيص</option><option>أسئلة مراجعة</option></select></div></div>
+<div class="chatbox" id="chat"><div class="msg system">اكتب سؤالاً حتى تبدأ المحادثة.</div></div>
+<div class="row"><input id="question" placeholder="مثلاً: اشرحلي الحث الكهرومغناطيسي..." onkeydown="if(event.key==='Enter')send()"><button class="button" id="send" onclick="send()">إرسال</button></div><p class="small muted" id="status">الاتصال يحتاج إعداد مفتاح API في Netlify.</p>
+</div></section>
+<section id="schedule"><div class="card"><h2>🗓️ جدولي الدراسي</h2><div class="row"><input id="task" placeholder="المهمة (مثلاً: حل مسائل الفصل الأول)"><select id="taskSub"><option>الرياضيات</option><option>الفيزياء</option><option>الكيمياء</option><option>الأحياء</option><option>العربي</option><option>الإنكليزي</option></select><button class="button" onclick="addTask()">إضافة</button></div><div class="list" id="tasks" style="margin-top:12px"></div></div></section>
+<section id="backlog"><div class="card"><h2>📦 دفتر المتراكم</h2><div class="row"><input id="back" placeholder="موضوع متراكم"><select id="backSub"><option>الرياضيات</option><option>الفيزياء</option><option>الكيمياء</option><option>الأحياء</option><option>العربي</option><option>الإنكليزي</option></select><button class="button" onclick="addBack()">إضافة</button></div><div class="list" id="backs" style="margin-top:12px"></div></div></section>
+<section id="exam"><div class="card"><h2>📝 اختبار مراجعة سريع</h2><p>أي صيغة تمثل قانون السرعة الموجية؟</p><div class="list"><button class="button secondary" onclick="answer(false)">أ) v = f / λ</button><button class="button secondary" onclick="answer(true)">ب) v = f × λ</button><button class="button secondary" onclick="answer(false)">ج) v = λ / f</button></div><p id="result" class="muted"></p></div></section>
+<section id="ministerial"><div class="card"><h2>📖 الوزاريات</h2><p>اختر مصادر موثوقة للاطلاع على نسخ الأسئلة الوزارية:</p><div class="list"><a href="https://iraqedu.net/" target="_blank">IraqEdu — مواد وأسئلة تعليمية</a><a href="https://mudarsi.com/ministerial/s6-scientific/physics" target="_blank">مدرسي — وزاريات الفيزياء</a></div><p class="muted">المصادر الخارجية قد تتغير، وتأكد من سنة الدور والنسخة.</p></div></section>
+<footer class="footer">رفيق السادس العلمي • نموذج تجريبي تعليمي</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);let tasks=JSON.parse(localStorage.getItem('rf_tasks')||'[]'),backs=JSON.parse(localStorage.getItem('rf_backs')||'[]');
+function tab(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('show',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+function render(){ $('tasks').innerHTML=tasks.map((t,i)=>`<div class="list-item"><label style="margin:0"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${i})" style="width:auto"> ${esc(t.name)} <span class="muted">— ${esc(t.sub)}</span></label><button onclick="delTask(${i})">حذف</button></div>`).join('')||'<p class="muted">ماكو مهام مضافة بعد.</p>'; $('backs').innerHTML=backs.map((b,i)=>`<div class="list-item">${esc(b.name)} <span class="muted">${esc(b.sub)}</span><button onclick="delBack(${i})">حذف</button></div>`).join('')||'<p class="muted">دفترك فارغ حالياً.</p>';let done=tasks.filter(t=>t.done).length;$('progress').textContent=(tasks.length?Math.round(done/tasks.length*100):0)+'%';localStorage.setItem('rf_tasks',JSON.stringify(tasks));localStorage.setItem('rf_backs',JSON.stringify(backs))}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addTask(){let n=$('task').value.trim();if(!n)return;tasks.push({name:n,sub:$('taskSub').value,done:false});$('task').value='';render()}function toggleTask(i){tasks[i].done=!tasks[i].done;render()}function delTask(i){tasks.splice(i,1);render()}
+function addBack(){let n=$('back').value.trim();if(!n)return;backs.push({name:n,sub:$('backSub').value});$('back').value='';render()}function delBack(i){backs.splice(i,1);render()}
+function answer(ok){$('result').textContent=ok?'إجابة صحيحة! لأن v = f × λ.':'مو صحيح، حاول مرة ثانية. تذكر: السرعة = التردد × الطول الموجي.'}
+function bubble(text,who){let d=document.createElement('div');d.className='msg '+who;d.textContent=text;$('chat').appendChild(d);$('chat').scrollTop=$('chat').scrollHeight}
+async function send(){let q=$('question').value.trim();if(!q)return;let subj=$('subject').value,style=$('style').value;$('question').value='';bubble('('+subj+' — '+style+') '+q,'user');$('send').disabled=true;$('status').textContent='جاري إرسال السؤال...';try{let r=await fetch('/.netlify/functions/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,subject:subj,style})});let data=await r.json();if(!r.ok)throw new Error(data.error||'حدث خطأ بالاتصال');bubble(data.answer||'ما وصل جواب.','ai');$('status').textContent='تم الرد.'}catch(e){bubble('تعذر الاتصال: '+e.message,'ai');$('status').textContent='تأكد من إعداد OPENAI_API_KEY ونشر ملفات Functions.'}finally{$('send').disabled=false}}
+render();
+</script></body></html>
